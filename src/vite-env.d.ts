@@ -7,7 +7,6 @@ interface ImportMetaEnv {
   readonly VITE_SHEET_GID_STATS?: string;
   readonly VITE_SHEET_GID_SIGHTINGS?: string;
   readonly VITE_USE_FIXTURES?: string;
-  readonly VITE_FORMSPREE_ENDPOINT?: string;
 }
 
 interface ImportMeta {

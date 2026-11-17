@@ -39,7 +39,6 @@ All are read at build time (`VITE_` prefix) and are safe to expose: the sheet is
 | `VITE_SHEET_GID_STATS`      | `gid` of the Stats tab                                                                              |
 | `VITE_SHEET_GID_SIGHTINGS`  | `gid` of the Sightings tab                                                                          |
 | `VITE_USE_FIXTURES`         | `true` = use local sample data instead of the sheet                                                 |
-| `VITE_FORMSPREE_ENDPOINT`   | Contact form endpoint, e.g. `https://formspree.io/f/xxxxxxxx`                                       |
 
 ## Fixtures mode
 
@@ -130,15 +129,15 @@ Env vars are baked in at build time: after changing one, redeploy.
 
 ## Team
 
-| #   | Owner    | Scope                                                                                                   |
-| --- | -------- | ------------------------------------------------------------------------------------------------------- |
-| 1   | Arshdeep | Scaffolding, shared components, design tokens, reviews, deploy                                          |
-| 2   | TBD      | Google Sheet setup (tabs, dropdowns, protected headers, publish), officer guide, Formspree contact form |
-| 3   | TBD      | Home page                                                                                               |
-| 4   | TBD      | Events & Research: next event, upcoming list, Google Calendar link, Research & Citizen Science          |
-| 5   | TBD      | Highlights: Event Highlights grid on `/events`, refining `HighlightCard`                                |
-| 6   | TBD      | Meet the Team: e-board grid, election banner, Recent Sightings chart                                    |
-| 7   | TBD      | Join Us page (steps, what to expect, tools, FAQ) + Contact page (mailing list, Message Us form)         |
+| #   | Owner    | Scope                                                                                          |
+| --- | -------- | ---------------------------------------------------------------------------------------------- |
+| 1   | Arshdeep | Scaffolding, shared components, design tokens, reviews, deploy                                 |
+| 2   | TBD      | Google Sheet setup (tabs, dropdowns, protected headers, publish), officer guide                |
+| 3   | TBD      | Home page                                                                                      |
+| 4   | TBD      | Events & Research: next event, upcoming list, Google Calendar link, Research & Citizen Science |
+| 5   | TBD      | Highlights: Event Highlights grid on `/events`, refining `HighlightCard`                       |
+| 6   | TBD      | Meet the Team: e-board grid, election banner, Recent Sightings chart                           |
+| 7   | TBD      | Join Us page (steps, what to expect, tools, FAQ) + Contact page (mailing list, contact emails) |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow.
 
@@ -149,5 +148,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow.
 - **Sightings chart**: entered weekly in the sheet for now. Check whether the eBird API exposes
   the club's own checklists before automating.
 - **Placeholders** in `src/content/links.ts` and `src/content/site.ts`: mailing list URL,
-  GroupMe / Instagram / Linktree / Google Calendar links, meeting location, contact email.
+  GroupMe / Instagram / Linktree / Google Calendar links, meeting location, contact emails.
+- **No contact form**: the Contact page lists email addresses (`site.contacts`) instead.
 - **Logo**: `public/images/logo.svg` is a stand-in for the club's stamp logo.

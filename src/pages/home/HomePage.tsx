@@ -7,7 +7,7 @@
 // - [ ] Upcoming events & workshops: 3 x <EventCard> from useUpcomingEvents(3), EmptyState if none
 // - [x] Our Statistics: 4 x <StatTile> from useStats() (done, as the reference example)
 // - [ ] Past events: 3 x <HighlightCard> from useHighlights(), "Learn More About Events" -> /events
-// - [ ] Connect with us: meeting location, email (content/site.ts), Instagram / Linktree / GroupMe buttons
+// - [ ] Connect with us: meeting location, emails (site.contacts), Instagram / Linktree / GroupMe buttons
 // (The "Ready to find your first lifer?" CtaBand is rendered by Layout. Don't add it here.)
 
 import {
