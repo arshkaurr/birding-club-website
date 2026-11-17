@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Spring Migration Walk",
+    "date": "2026-05-02",
+    "kind": "Event recap",
+    "summary": "Sapsucker Woods — a morning watching warblers pour through on their way north.",
+    "image_url": "",
+    "link_url": "",
+    "published": "TRUE"
+  },
+  {
+    "title": "Winter Irruption Trip",
+    "date": "2026-02-14",
+    "kind": "Event recap",
+    "summary": "A winter birding trip to look for cold-weather visitors and practise identifying birds in the field.",
+    "image_url": "",
+    "link_url": "",
+    "published": "TRUE"
+  },
+  {
+    "title": "Montezuma NWR Day",
+    "date": "2026-10-03",
+    "kind": "Event recap",
+    "summary": "A full-day trip to Montezuma wetlands for shorebirds, raptors, and the occasional rarity.",
+    "image_url": "",
+    "link_url": "",
+    "published": "TRUE"
+  },
+  {
+    "title": "eBird: How Your Data Helps Science",
+    "date": "2026-09-15",
+    "kind": "Research",
+    "summary": "Every checklist you log on eBird contributes to the world's largest biodiversity dataset. Learn how researchers use it to study migration and climate change.",
+    "image_url": "",
+    "link_url": "https://ebird.org/science",
+    "published": "TRUE"
+  },
+  {
+    "title": "Tips: Learning Bird Song",
+    "date": "2026-09-01",
+    "kind": "Tips",
+    "summary": "Start with five common campus birds and learn their songs before trying to learn everything at once.",
+    "image_url": "",
+    "link_url": "https://www.allaboutbirds.org/",
+    "published": "TRUE"
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "title": "Sapsucker Woods Bird Walk",
+    "type": "Field Trip",
+    "date": "2026-11-07",
+    "start_time": "7:30 AM",
+    "end_time": "10:00 AM",
+    "location": "Sapsucker Woods Sanctuary, Ithaca NY",
+    "description": "Morning guided walk through Sapsucker Woods Sanctuary. Focus on late-season migrants and year-round residents. All skill levels welcome.",
+    "signup_url": "https://cornell.campusgroups.com/",
+    "published": "TRUE"
+  },
+  {
+    "title": "eBird & Field Guide Basics",
+    "type": "Workshop",
+    "date": "2026-11-12",
+    "start_time": "7:00 PM",
+    "end_time": "9:00 PM",
+    "location": "Corson-Mudd Hall",
+    "description": "Evening workshop for new members. Learn to navigate eBird, submit checklists, and get the most out of the Merlin ID app and Sibley's guide.",
+    "signup_url": "https://cornell.campusgroups.com/",
+    "published": "TRUE"
+  },
+  {
+    "title": "Montezuma NWR Fall Waterfowl Count",
+    "type": "Field Trip",
+    "date": "2026-11-22",
+    "start_time": "6:30 AM",
+    "end_time": "2:00 PM",
+    "location": "Montezuma National Wildlife Refuge",
+    "description": "Proposed outing to observe late-season waterfowl and raptors. Check the confirmed listing for transport, access and meeting details.",
+    "signup_url": "https://cornell.campusgroups.com/",
+    "published": "TRUE"
+  },
+  {
+    "title": "Myers Point Winter Walk",
+    "type": "Field Trip",
+    "date": "2026-12-06",
+    "start_time": "8:00 AM",
+    "end_time": "11:00 AM",
+    "location": "Myers Point, Lansing NY",
+    "description": "Early-winter birding at Myers Point on Cayuga Lake. Look for diving ducks, gulls, and — on lucky mornings — vagrant rarities on the lake.",
+    "signup_url": "https://cornell.campusgroups.com/",
+    "published": "TRUE"
+  },
+  {
+    "title": "Year-in-Review & Big Year Tally",
+    "type": "Social",
+    "date": "2026-12-10",
+    "start_time": "7:00 PM",
+    "end_time": "9:00 PM",
+    "location": "",
+    "description": "Proposed gathering to share favourite sightings and reflect on the year. Details and registration will be confirmed on CampusGroups.",
+    "signup_url": "https://cornell.campusgroups.com/",
+    "published": "TRUE"
+  },
+  {
+    "title": "Spring Semester Kickoff Meeting",
+    "type": "Meeting",
+    "date": "2027-01-28",
+    "start_time": "6:00 PM",
+    "end_time": "7:00 PM",
+    "location": "",
+    "description": "Meet the e-board, hear about spring trips, and sign up for your first outing.",
+    "signup_url": "",
+    "published": "TRUE"
+  },
+  {
+    "title": "Draft: Owl Prowl",
+    "type": "Field Trip",
+    "date": "2027-02-13",
+    "start_time": "",
+    "end_time": "",
+    "location": "",
+    "description": "Not published yet, so this row should never appear on the site.",
+    "signup_url": "",
+    "published": "FALSE"
+  }
+]

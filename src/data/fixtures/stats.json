@@ -1,0 +1,10 @@
+[
+  { "key": "members", "value": "252", "label": "Registered members" },
+  { "key": "events_hosted", "value": "26", "label": "Events hosted in the past year" },
+  { "key": "participants", "value": "195", "label": "Different participants in the last year" },
+  {
+    "key": "species",
+    "value": "278",
+    "label": "Bird species observed on club trips in the past year"
+  }
+]
