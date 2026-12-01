@@ -25,6 +25,14 @@ import {
 import { links } from '../../content/links';
 import { site } from '../../content/site';
 import { useHighlights, useStats, useUpcomingEvents } from '../../data/hooks';
+import type { HighlightKind } from '../../data/types';
+
+/** Shown only when a highlight in the sheet has no image_url. A real image always wins. */
+const fallbackImages: Record<HighlightKind, string> = {
+  'Event recap': '/images/home/past-event-recap.jpg',
+  Research: '/images/home/past-research.jpg',
+  Tips: '/images/home/past-tips.jpg',
+};
 
 const aboutCopy =
   "Welcome to the Birding Club at Cornell, a student-run club open to students of all skill levels, offering free trips and events throughout the academic year. Join us as we explore and appreciate the birds of Cornell campus, Tompkins County, the Northeast, and beyond. Whether you're a beginner or an experienced birder, an artist or a biker, there's something for you at the club.";
@@ -156,7 +164,13 @@ function PastEventsSection() {
       ) : (
         <div className="grid gap-6 md:grid-cols-3">
           {recent.map((highlight) => (
-            <HighlightCard key={`${highlight.date}-${highlight.title}`} highlight={highlight} />
+            <HighlightCard
+              key={`${highlight.date}-${highlight.title}`}
+              highlight={{
+                ...highlight,
+                imageUrl: highlight.imageUrl || fallbackImages[highlight.kind],
+              }}
+            />
           ))}
         </div>
       )}
