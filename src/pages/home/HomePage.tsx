@@ -27,11 +27,47 @@ import { site } from '../../content/site';
 import { useHighlights, useStats, useUpcomingEvents } from '../../data/hooks';
 import type { HighlightKind } from '../../data/types';
 
-/** Shown only when a highlight in the sheet has no image_url. A real image always wins. */
-const fallbackImages: Record<HighlightKind, string> = {
-  'Event recap': '/images/home/past-event-recap.jpg',
-  Research: '/images/home/past-research.jpg',
-  Tips: '/images/home/past-tips.jpg',
+type FallbackPhoto = {
+  src: string;
+  /** Short place name for the credit line */
+  place: string;
+  author: string;
+  license: string;
+  licenseUrl?: string;
+  sourceUrl: string;
+};
+
+/**
+ * Real photos of places the club visits, from Wikimedia Commons (cropped to 4:3).
+ * Shown only when a highlight in the sheet has no image_url. A real image always wins.
+ * Two of them require attribution, which PastEventsSection renders under the grid.
+ */
+const fallbackPhotos: Record<HighlightKind, FallbackPhoto> = {
+  'Event recap': {
+    src: '/images/home/past-event-recap.jpg',
+    place: 'Montezuma NWR',
+    author: 'Doug Racine/USFWS',
+    license: 'public domain',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:October_sunrise_at_Montezuma_National_Wildlife_Refuge.jpg',
+  },
+  Research: {
+    src: '/images/home/past-research.jpg',
+    place: 'Sapsucker Woods',
+    author: 'Deodandem',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sapsucker_Woods.jpg',
+  },
+  Tips: {
+    src: '/images/home/past-tips.jpg',
+    place: 'Beebe Lake',
+    author: 'pshutterbug',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Fall_Reflection_in_Beebe_Lake_(Ithaca,_New_York)_(4015202262).jpg',
+  },
 };
 
 const aboutCopy =
@@ -153,6 +189,9 @@ function StatsSection() {
 function PastEventsSection() {
   const { data: highlights, loading, error } = useHighlights();
   const recent = highlights.slice(0, 3);
+  const creditedPhotos = [
+    ...new Set(recent.filter((h) => !h.imageUrl).map((h) => fallbackPhotos[h.kind])),
+  ];
 
   return (
     <Section className="pt-0 sm:pt-0">
@@ -168,11 +207,32 @@ function PastEventsSection() {
               key={`${highlight.date}-${highlight.title}`}
               highlight={{
                 ...highlight,
-                imageUrl: highlight.imageUrl || fallbackImages[highlight.kind],
+                imageUrl: highlight.imageUrl || fallbackPhotos[highlight.kind].src,
               }}
             />
           ))}
         </div>
+      )}
+      {!loading && !error && creditedPhotos.length > 0 && (
+        <p className="mt-3 text-xs text-ink-muted">
+          Photos via Wikimedia Commons:{' '}
+          {creditedPhotos.map((photo, i) => (
+            <span key={photo.src}>
+              {i > 0 && ' · '}
+              <a href={photo.sourceUrl} className="hover:underline">
+                {photo.place}
+              </a>{' '}
+              by {photo.author},{' '}
+              {photo.licenseUrl ? (
+                <a href={photo.licenseUrl} className="hover:underline">
+                  {photo.license}
+                </a>
+              ) : (
+                photo.license
+              )}
+            </span>
+          ))}
+        </p>
       )}
       <Button to="/events#highlights" variant="secondary" className="mt-8">
         Learn More About Events
