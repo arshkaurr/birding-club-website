@@ -1,4 +1,4 @@
-// OWNER: TBD (Join Us + Contact)
+// OWNER: Karen Wu (Join Us + Contact)
 //
 // TODO:
 // - [ ] Hero: "Join Cornell Birding Club", "Sign Up on CampusGroups" + "Join GroupMe" buttons, photo
