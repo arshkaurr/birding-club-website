@@ -16,9 +16,12 @@
 // Open question: should events also come from the club's Google Calendar? For now: the sheet,
 // with a link to the calendar.
 
-import { PageHero, PlaceholderBlock, Section, SectionHeader } from '../../components';
+import { PageHero, PlaceholderBlock, Section, SectionHeader, HighlightCard } from '../../components';
+import { useHighlights } from '../../data/hooks';
+
 
 export default function EventsPage() {
+  const { data: highlights, loading, error } = useHighlights();
   return (
     <>
       <PageHero title="Events & Research" subtitle="Next upcoming event goes here." />
@@ -41,12 +44,33 @@ export default function EventsPage() {
         <PlaceholderBlock label="eBird Checklists · Cornell Lab Resources · Explore Local Biodiversity" />
       </Section>
 
-      <Section id="highlights">
-        <SectionHeader title="Event Highlights" subtitle="Past & proposed future events" />
-        <PlaceholderBlock label="Highlights grid">
-          useHighlights() -&gt; HighlightCard.
-        </PlaceholderBlock>
-      </Section>
+     <Section id="highlights">
+  <SectionHeader
+    title="Event Highlights"
+    subtitle="Past & proposed future events"
+  />
+
+  {loading ? (
+    <p className="text-ink-muted">Loading highlights...</p>
+  ) : error ? (
+    <p className="text-ink-muted">
+      Unable to load highlights. Please try again later.
+    </p>
+  ) : highlights.length === 0 ? (
+    <p className="text-ink-muted">
+      No highlights available yet. Check back soon!
+    </p>
+  ) : (
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {highlights.map((highlight) => (
+        <HighlightCard
+          key={`${highlight.date}-${highlight.title}`}
+          highlight={highlight}
+        />
+      ))}
+    </div>
+  )}
+</Section>
     </>
   );
 }
