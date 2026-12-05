@@ -13,6 +13,7 @@
 
 import { PageHero, PlaceholderBlock, Section } from '../../components';
 import { eboardYear } from '../../content/team';
+import SightingsChart from './SightingsChart';
 
 export default function TeamPage() {
   return (
@@ -31,9 +32,7 @@ export default function TeamPage() {
       </Section>
 
       <Section tone="mist">
-        <PlaceholderBlock label="Our Recent Sightings chart">
-          Weekly counts from useSightings().
-        </PlaceholderBlock>
+        <SightingsChart />
       </Section>
     </>
   );
