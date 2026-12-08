@@ -6,9 +6,9 @@
 export const links = {
   campusGroups: 'https://cornell.campusgroups.com/',
   mailingList: '#', // TODO: mailing list signup URL
-  groupMe: '#', // TODO: GroupMe invite link
-  instagram: '#', // TODO
-  linktree: '#', // TODO
+  groupMe: 'https://web.groupme.com/join_group/45880876/cpqLpF', // DOUBLE CHECK: GroupMe link found on their old website, unsure if this is the right one.
+  instagram: 'https://www.instagram.com/cornellbirders', // Instagram I found online, pretty sure it's the right one but double check.
+  linktree: 'https://linktr.ee/birdingclubcu', // Was the linktree found on instagram, unsure if this is the up-to date one.
   googleCalendar: '#', // TODO: public Google Calendar URL
   electionInfo: '#', // TODO: "Learn more about running" link
   eBird: 'https://ebird.org/',
