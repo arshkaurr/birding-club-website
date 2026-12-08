@@ -150,4 +150,3 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow.
 - **Placeholders** in `src/content/links.ts` and `src/content/site.ts`: mailing list URL,
   GroupMe / Instagram / Linktree / Google Calendar links, meeting location, contact emails.
 - **No contact form**: the Contact page lists email addresses (`site.contacts`) instead.
-- **Logo**: `public/images/logo.svg` is a stand-in for the club's stamp logo.

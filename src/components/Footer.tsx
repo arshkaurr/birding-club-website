@@ -17,13 +17,7 @@ export function Footer() {
       <Container className="grid gap-10 md:grid-cols-[1fr_auto]">
         <div>
           <Link to="/" className="flex items-center gap-3">
-            <img
-              src="/images/logo.svg"
-              alt=""
-              width={36}
-              height={36}
-              className="h-9 w-9 rounded-button bg-surface p-0.5"
-            />
+            <img src="/images/logo.webp" alt="" width={48} height={48} className="h-12 w-12" />
             <span>
               <span className="block font-semibold">{site.name}</span>
               <span className="block text-xs text-white/50">{site.location}</span>

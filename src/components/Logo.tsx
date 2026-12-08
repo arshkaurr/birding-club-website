@@ -1,18 +1,16 @@
 import { Link } from 'react-router-dom';
 import { site } from '../content/site';
 
-/**
- * TODO(Arshdeep): replace /images/logo.svg with the club's stamp logo from the outline.
- */
+/** The club's stamp logo (Redhead duck), tilted slightly as in the outline. */
 export function Logo({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
   return (
     <Link to="/" className="flex items-center gap-3" aria-label={`${site.name} home`}>
       <img
-        src="/images/logo.svg"
+        src="/images/logo.webp"
         alt=""
-        width={44}
-        height={44}
-        className="h-11 w-11 rounded-button bg-surface p-0.5"
+        width={56}
+        height={56}
+        className="h-14 w-14 -rotate-6 drop-shadow"
       />
       <span className={tone === 'light' ? 'text-white' : 'text-ink'}>
         <span className="block text-lg font-semibold leading-tight">{site.shortName}</span>
