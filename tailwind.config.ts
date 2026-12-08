@@ -51,6 +51,8 @@ export default {
       fontFamily: {
         display: ['"Zilla Slab"', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        body: ['Roboto', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        kiwi: ['"Kiwi Maru"', 'Georgia', 'serif'],
       },
       fontSize: {
         eyebrow: ['0.6875rem', { lineHeight: '1rem', letterSpacing: '0.06em' }],
