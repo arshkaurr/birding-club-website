@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { compareEvents, timeToMinutes, todayInClubTimeZone, upcomingEvents } from './events';
+import {
+  compareEvents,
+  groupEventsByMonth,
+  timeToMinutes,
+  todayInClubTimeZone,
+  upcomingEvents,
+} from './events';
 import type { ClubEvent } from './types';
 
 const ev = (date: string, title = date, startTime?: string): ClubEvent => ({
@@ -76,5 +82,37 @@ describe('upcomingEvents', () => {
 describe('compareEvents', () => {
   it('orders across year boundaries', () => {
     expect(compareEvents(ev('2026-12-31'), ev('2027-01-01'))).toBeLessThan(0);
+  });
+});
+
+describe('groupEventsByMonth', () => {
+  it('groups events chronologically by month and sorts events within each month', () => {
+    const input = [
+      ev('2027-01-12', 'later January'),
+      ev('2026-12-02', 'December'),
+      ev('2027-01-03', 'earlier January'),
+      ev('2026-11-30', 'November'),
+    ];
+
+    expect(groupEventsByMonth(input)).toEqual([
+      { month: 'November 2026', events: [ev('2026-11-30', 'November')] },
+      { month: 'December 2026', events: [ev('2026-12-02', 'December')] },
+      {
+        month: 'January 2027',
+        events: [ev('2027-01-03', 'earlier January'), ev('2027-01-12', 'later January')],
+      },
+    ]);
+    expect(input.map((event) => event.title)).toEqual([
+      'later January',
+      'December',
+      'earlier January',
+      'November',
+    ]);
+  });
+
+  it('keeps the same month in different years separate', () => {
+    expect(
+      groupEventsByMonth([ev('2027-01-01'), ev('2026-01-01')]).map((group) => group.month),
+    ).toEqual(['January 2026', 'January 2027']);
   });
 });
