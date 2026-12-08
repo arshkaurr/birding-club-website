@@ -1,6 +1,6 @@
 // OWNER: Karen Wu (Join Us + Contact)
 
-import { Button, Section, SectionHeader } from '../../components';
+import { Button, PhotoPlaceholder, Section, SectionHeader } from '../../components';
 import { links } from '../../content/links';
 import { site } from '../../content/site';
 
@@ -8,18 +8,11 @@ export default function ContactPage() {
   return (
     <>
       <Section className="font-body">
-        <SectionHeader
-          as="h1"
-          title="Join the Mailing List!"
-          className="[&_h1]:font-kiwi"
-        />
+        <SectionHeader as="h1" title="Join the Mailing List!" className="[&_h1]:font-kiwi" />
         <div className="grid items-center gap-8 rounded-card border border-line bg-mist/50 p-5 shadow-card sm:grid-cols-2 sm:p-8">
-          <img
-            src="/images/mailing-list-pigeon.png"
-            alt="Watercolor illustration of a pigeon carrying an airmail letter."
-            width={772}
-            height={768}
-            className="mx-auto w-full max-w-sm"
+          <PhotoPlaceholder
+            label="Illustration of a pigeon carrying a letter"
+            className="mx-auto aspect-square w-full max-w-sm"
           />
           <div className="flex flex-col items-start">
             <h2 className="font-display text-2xl text-ink">Stay in the loop</h2>

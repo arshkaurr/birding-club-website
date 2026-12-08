@@ -8,10 +8,9 @@
 // - [X] FAQ: two-column list from content/faq.ts
 
 import type { ReactNode } from 'react';
-import { Button, Card, PageHero, PlaceholderBlock, Section, SectionHeader } from '../../components';
+import { Button, Card, PageHero, PhotoPlaceholder, Section, SectionHeader } from '../../components';
 import { links } from '../../content/links';
 import { faq } from '../../content/faq';
-
 
 const steps: { title: string; body: string; actions: ReactNode }[] = [
   {
@@ -53,7 +52,6 @@ export default function JoinPage() {
     <>
       <PageHero
         title="Join Cornell Birding Club"
-        image="/images/join-hero.jpeg"
         subtitle="Open to all Cornell students, faculty, and staff — no experience required. Just curiosity and a love of the outdoors."
         actions={
           <>
@@ -91,11 +89,9 @@ export default function JoinPage() {
 
       <Section>
         <div className="grid items-center gap-6 md:grid-cols-2">
-          <img
-            src="/images/join-what-to-expect.jpg"
-            alt="Club members watching birds on the water from a rock jetty"
-            loading="lazy"
-            className="aspect-[3/2] w-full rounded-card border-2 border-slate object-cover"
+          <PhotoPlaceholder
+            label="Club members birding on a field trip"
+            className="aspect-[3/2] w-full"
           />
           <div>
             <SectionHeader
@@ -159,16 +155,14 @@ export default function JoinPage() {
               </Button>
             </div>
           </div>
-          <img
-            src="/images/join-tools.jpg"
-            alt="Two gulls at the water’s edge, one calling with its beak open"
-            loading="lazy"
-            className="aspect-[3/2] w-full rounded-card border-2 border-slate object-cover"
+          <PhotoPlaceholder
+            label="Birds photographed on a club outing"
+            className="aspect-[3/2] w-full"
           />
         </div>
       </Section>
 
-<Section>
+      <Section>
         <SectionHeader
           title="Frequently asked questions"
           subtitle="Have a question that isn't covered here? Reach out via the GroupMe or mailing list — we're happy to help."

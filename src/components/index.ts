@@ -6,6 +6,7 @@ export { Footer } from './Footer';
 export { Header } from './Header';
 export { HighlightCard } from './HighlightCard';
 export { Logo } from './Logo';
+export { PhotoPlaceholder } from './PhotoPlaceholder';
 export { PlaceholderBlock } from './PlaceholderBlock';
 export { Container, Section, SectionHeader } from './Section';
 export { StatTile } from './StatTile';

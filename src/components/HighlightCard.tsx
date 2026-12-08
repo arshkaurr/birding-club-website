@@ -2,6 +2,7 @@ import type { Highlight } from '../data/types';
 import { formatShortDate } from '../data/format';
 import { Button } from './Button';
 import { Card, Label } from './Card';
+import { PhotoPlaceholder } from './PhotoPlaceholder';
 
 type HighlightCardProps = {
   highlight: Highlight;
@@ -28,9 +29,7 @@ export function HighlightCard({
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-sm text-ink-subtle">
-            No image
-          </div>
+          <PhotoPlaceholder label={highlight.title} className="h-full rounded-none border-0" />
         )}
       </div>
       <div className="flex flex-1 flex-col p-4">
