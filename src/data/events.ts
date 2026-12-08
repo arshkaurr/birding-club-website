@@ -1,4 +1,5 @@
 import type { ClubEvent } from './types';
+import { formatMonth } from './format';
 
 export const CLUB_TIME_ZONE = 'America/New_York';
 
@@ -28,4 +29,16 @@ export function compareEvents(a: ClubEvent, b: ClubEvent): number {
 /** Events on or after `today` (YYYY-MM-DD, America/New_York), soonest first. */
 export function upcomingEvents(events: ClubEvent[], today: string): ClubEvent[] {
   return events.filter((e) => e.date >= today).sort(compareEvents);
+}
+
+/** Groups events by month in chronological order without mutating the input. */
+export function groupEventsByMonth(events: ClubEvent[]): { month: string; events: ClubEvent[] }[] {
+  const groups = new Map<string, ClubEvent[]>();
+  for (const event of [...events].sort(compareEvents)) {
+    const month = formatMonth(event.date);
+    const monthEvents = groups.get(month) ?? [];
+    monthEvents.push(event);
+    groups.set(month, monthEvents);
+  }
+  return Array.from(groups, ([month, monthEvents]) => ({ month, events: monthEvents }));
 }
