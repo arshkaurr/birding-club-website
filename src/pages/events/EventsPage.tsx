@@ -22,7 +22,7 @@
 //    URL, then confirm the button opens the calendar for a visitor who is not signed in.
 //
 // TODO (Highlights owner):
-// - [ ] Event Highlights grid (#highlights): useHighlights() -> <HighlightCard>
+// - [x] Event Highlights grid (#highlights): useHighlights() -> <HighlightCard>
 // - [ ] Refine <HighlightCard> in components/ via PR if the design needs changes
 //
 // Open question: should events also come from the club's Google Calendar? For now: the sheet,
@@ -33,9 +33,9 @@ import {
   Card,
   EmptyState,
   EventCard,
+  HighlightCard,
   LoadingState,
   PageHero,
-  PlaceholderBlock,
   Section,
   SectionHeader,
 } from '../../components';
@@ -43,7 +43,7 @@ import { links } from '../../content/links';
 import { site } from '../../content/site';
 import { formatLongDate, formatTimeRange } from '../../data/format';
 import { groupEventsByMonth } from '../../data/events';
-import { useNextEvent, useUpcomingEvents } from '../../data/hooks';
+import { useHighlights, useNextEvent, useUpcomingEvents } from '../../data/hooks';
 
 type Resource = {
   title: string;
@@ -220,19 +220,34 @@ function ResearchSection() {
   );
 }
 
+function HighlightsSection() {
+  const { data: highlights, loading, error } = useHighlights();
+
+  return (
+    <Section id="highlights">
+      <SectionHeader title="Event Highlights" subtitle="Past & proposed future events" />
+      {loading ? (
+        <LoadingState label="Loading highlights" count={3} />
+      ) : error || highlights.length === 0 ? (
+        <EmptyState message="No highlights available yet. Check back soon!" />
+      ) : (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {highlights.map((highlight) => (
+            <HighlightCard key={`${highlight.date}-${highlight.title}`} highlight={highlight} />
+          ))}
+        </div>
+      )}
+    </Section>
+  );
+}
+
 export default function EventsPage() {
   return (
     <>
       <NextEventHero />
       <UpcomingEventsSection />
       <ResearchSection />
-
-      <Section id="highlights">
-        <SectionHeader title="Event Highlights" subtitle="Past & proposed future events" />
-        <PlaceholderBlock label="Highlights grid">
-          useHighlights() -&gt; HighlightCard.
-        </PlaceholderBlock>
-      </Section>
+      <HighlightsSection />
     </>
   );
 }
